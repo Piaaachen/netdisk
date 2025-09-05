@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>简易Java网盘</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .message { color: green; margin: 10px 0; }
+        .file-list { margin: 20px 0; }
+        .file-item { margin: 5px 0; }
+    </style>
+</head>
+<body>
+<h1>简易Java网盘</h1>
+
+<div th:if="${message}" class="message" th:text="${message}"></div>
+
+<h2>上传文件</h2>
+<form method="POST" action="/upload" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">上传</button>
+</form>
+
+<h2>文件列表</h2>
+<div class="file-list" th:if="${files != null and !files.empty}">
+    <div class="file-item" th:each="file : ${files}">
+        <a th:href="@{'/download/' + ${file.name}}" th:text="${file.name}"></a>
+        <a th:href="@{'/delete/' + ${file.name}}"
+           onclick="return confirm('确定要删除这个文件吗？')">删除</a>
+    </div>
+</div>
+<div th:if="${files == null or files.empty}">
+    <p>暂无文件</p>
+</div>
+</body>
+</html>
